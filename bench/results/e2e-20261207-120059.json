@@ -1,0 +1,36 @@
+{
+  "machine": {
+    "chip": "Apple M1",
+    "macos": "26.5.2",
+    "python": "3.13.3",
+    "libraries": {
+      "faster-whisper": "1.2.1",
+      "ctranslate2": "4.9.1",
+      "silero-vad": "6.3",
+      "torch": "2.15.0",
+      "numpy": "2.5.5",
+      "anthropic": "2.14.0"
+    }
+  },
+  "options": {
+    "backend": "cli",
+    "model": "base",
+    "limit": 20,
+    "tail_ms": 300
+  },
+  "stage_p50_ms": {
+    "vad per chunk": 1.3056250754743814,
+    "flush on release": 0.5069796461611986,
+    "wait for background ASR": 0.25652104523032904,
+    "final segment ASR": 348.4380830777809,
+    "release to raw text": 349.0256875520572,
+    "cleanup total": 1331.0,
+    "insert (settle sleep)": 50.0
+  },
+  "stage_p95_ms": {
+    "release to raw text": 404.87313565099623,
+    "cleanup total": 1746.2500000000002
+  },
+  "sum_p50_ms": 1730.0256875520572,
+  "backend": "cli"
+}

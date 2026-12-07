@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+bench/data/long.wav
+bench/data/_tmp/
+
+# local test shims
+pt

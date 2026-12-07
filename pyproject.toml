@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wispr-lab"
+version = "0.1.0"
+description = "A push-to-talk dictation app for macOS: record, detect speech, transcribe, clean up, paste."
+readme = "README.md"
+license = { text = "MIT" }
+# pynput crashes on macOS 26 with Python 3.14, so stay on 3.13.
+requires-python = ">=3.13,<3.14"
+dependencies = [
+  "faster-whisper==1.2.1",
+  "av<17",
+  "silero-vad==6.3",
+  "sounddevice==0.5.6",
+  "pynput==1.8.2",
+  "numpy==2.5.5",
+  "torch==2.15.0",
+  "anthropic==2.14.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+wispr-lab = "wispr_lab.app:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]
